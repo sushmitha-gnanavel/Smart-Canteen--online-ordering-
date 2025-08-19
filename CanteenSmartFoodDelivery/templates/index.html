@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>🍟 The Hunger Hub</title>
+        <link rel="stylesheet" href="{{url_for('static' ,filename='index.css')}}"> 
+       
+    </head>
+    <body>
+        <h1>🍟 The Hunger Hub</h1>
+        
+        <div class="box">
+            
+            <div class="box1">
+                <form action="/submit" method="post" onsubmit="prepareData()">
+                    <label>Name:<input id="name" name="name"  type="text" placeholder="Enter your Full name" style="width: 250px;  height: 35px;" required></label><br>
+                    <label><input  type="radio"   name="role" value="Student" onclick="Display()">Student</label>
+                    <label><input  type="radio"   name="role" value="Staff" onclick="Display()">Staff </label>
+                    <br>
+
+                    <div id="students-area" style="display: none;">
+                    <select  id="year" name="year">
+                        <option value="0">Select Year</option>
+                        <option value="1">I</option>
+                        <option value="2">II</option>
+                        <option value="3">III</option>
+                        <option value="4">IV</option>
+                        <option value="5">M.E</option>
+                    </select>
+                    <br>
+
+                    <select id="dept" name="dept">
+                        <option value="">Select your Department</option>
+                        <option>Mech</option>
+                        <option>Civil</option>
+                        <option>IT</option>
+                        <option>CSE</option>
+                        <option>AIDS</option>
+                        <option>AIML</option>
+                        <option>ECE</option>
+                        <option>EEE</option>
+                    </select>
+                    <br>
+                    </div>
+                    <label>Items:</label>
+                    <select id="items"   onchange="selectedMenu()" >
+                        <option value="0">Select the Items</option>
+                        <option value="1" data-cost="25">Idly (Breakfast) - ₹25</option>
+                        <option value="2" data-cost="25">Dosa (Breakfast) - ₹25</option>
+                        <option value="3" data-cost="30">Poori (Breakfast) - ₹30</option>
+                        <option value="4" data-cost="100">Chicken Rice (Afternoon)- ₹100</option>
+                        <option value="5" data-cost="90">South Indian Meal (Afternoon) -₹90</option>
+                        <option value="6" data-cost="40">Paroota (Afternoon) - ₹40</option>
+                        <option value="7" data-cost="80">veg-Fried Rice (Afternoon)  -₹80</option>
+                        <option value="8" data-cost="20">Pufs  -₹20</option>
+                        <option value="9" data-cost="20">Ice cream  -₹20</option>
+                        <option value="10" data-cost="20">Fruit Salad  - ₹20</option>
+                        <option value="11" data-cost="20">Juice  - ₹20</option>
+                        <option value="12" data-cost="15">Cotton candy  - ₹15</option>
+                    
+                    </select>
+                    <br>
+                    <label>Phone:<input id="tel" name="tel"  type="tel" placeholder="Enter your mobile number" style="width: 250px;  height: 35px;" required></label><br>
+                    <label>Time:<input id="time" name="time"  type="time" style="width: 250px;  height: 35px;"></label>
+                    <input type="hidden" name="items" id="hiddenItems">
+                    <input type="hidden" name="totalCost" id="hiddenCost">
+                    <button type="submit">Place Order</button>
+                </form>
+                
+            </div>
+            <ul id="list">
+                    The ordered items are:
+
+                </ul>
+                <h2>Total Cost:<span id="Cost">₹0</span></h2>
+        </div> 
+
+        <script>
+            function Display(){
+                var role=document.querySelector("input[name='role']:checked").value
+                var students_area=document.getElementById('students-area');
+                students_area.style.display = role === 'Student' ? 'block' : 'none';
+            }
+    
+
+            // Store selected items and total cost
+              const orderedItems = [];
+               let totalCost = 0;
+
+            function selectedMenu() {
+            const select = document.getElementById("items");
+             const selectedOption = select.options[select.selectedIndex];
+
+            // to avoid the first placeholder option in the select
+             if (selectedOption.value === "0") return;
+
+    const itemName = selectedOption.textContent;
+    const itemCost = parseInt(selectedOption.getAttribute("data-cost"));
+
+    // Add item to list
+    orderedItems.push({ name: itemName, cost: itemCost });
+
+    // Update the total a ount
+    totalCost += itemCost;
+
+    // Updating
+    const list = document.getElementById("list");
+    const li = document.createElement("li");
+    li.textContent = itemName;
+    list.appendChild(li);
+
+    const totalCostDisplay = document.getElementById("Cost");
+    totalCostDisplay.textContent = totalCost;
+  }
+
+function prepareData() {
+  document.getElementById("hiddenItems").value = JSON.stringify(orderedItems);
+  document.getElementById("hiddenCost").value = totalCost;
+}
+       
+            
+            
+
+        
+        </script>
+    </body>
+</html>

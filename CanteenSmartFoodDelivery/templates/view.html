@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>🍟 The Hunger Hub</title>
+        <style>
+            body{
+            background-image: url('/static/pictures/canteenBG.png');
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                margin: 0;
+                background-repeat: no-repeat;
+                background-size: cover;
+                height: 100vh;
+                flex-direction: column;
+                background-position:center;
+            }
+            h1{
+                text-align: center;
+                margin-top: 30px;
+                font-size: 36px;
+
+            }
+            .a1{
+                margin-top: 50px;
+                text-align: center;
+
+            }
+            table {
+    border-collapse: collapse;
+    margin: 0 auto;
+    background-color: rgba(255, 255, 255, 0.9);
+}
+
+table, th, td {
+    border: 1px solid #333;
+    padding: 10px 20px;
+}
+
+/* Button Group */
+.button-group {
+    margin-top: 20px;
+}
+
+button {
+    margin: 0 10px;
+    padding: 10px 20px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+button:hover {
+    background-color: #0056b3;
+    transform: scale(1.05);
+}
+
+
+
+        </style>
+    </head>
+    <body>
+        <div class="a">
+            
+        <h1>Welcome Admin </h1>
+        <h2>The Orders Are:</h2>
+        
+        <div class="a1">
+        <table>
+            <tr>
+                <td>Id</td>
+                <td>Name</td>
+                <td>Role</td>
+                <td>Year</td>
+                <td>Dept</td>
+                <td>Items</td>
+                <td>Phone</td>
+                <td>Time</td>
+                <td>Total Cost</td>
+                
+            </tr>
+            {% for i in orders %}
+            <tr>
+                <td>{{i[0]}}</td>
+                <td>{{i[1]}}</td>
+                <td>{{i[2]}}</td>
+                <td>{{i[3]}}</td>
+                <td>{{i[4]}}</td>
+                <td>{{i[5]}}</td>
+                <td>{{i[6]}}</td>
+                <td>{{i[7]}}</td>
+                <td>{{i[8]}}</td>
+                
+            </tr>
+            <tr></tr>
+            {% endfor %}
+            
+        </table><br>
+        <div class="a2">
+        <a href="/logout">Logout</a>
+
+        <br>
+        <br>
+        <form action="/delete" method="POST" onsubmit="return confirm('Do you want to delete it');">
+                    <button type="submit">Delete all</button>
+                </form>
+          </div>
+          </div>      
+
+        </div>
+
+         <!--<script type="text/javascript">
+        function removeData(id){
+            var ok = confirm("Are you sure you want to remove?");
+            if(ok){
+                alert("removed:"+id)
+            }
+        }
+        </script>-->
+    </body>
+   
+</html>

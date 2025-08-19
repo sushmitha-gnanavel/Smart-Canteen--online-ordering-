@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" >
+        <title>🍟 The Hunger Hub</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    </head>
+    <body>
+        <button id="btn1" class="top-right">╣╣╣</button>
+        <div>
+            <h2>Welcome to the snack zone<br>
+Click and load up your favorites
+</h2>
+<br>
+
+<button id="btn">  Click 👈 </button>
+        </div>
+
+        <script>
+            
+            var btn=document.getElementById("btn");
+            var btn1=document.getElementById("btn1");
+           btn.addEventListener('mouseenter',function inside(){
+                btn.style.backgroundColor="Yellow";
+            });
+            btn.addEventListener('mouseleave',function outside(){
+                btn.style.backgroundColor='white';
+            });
+            btn.addEventListener("click",function nextPage(){
+                window.location.href="/home";
+            })
+             
+            btn1.addEventListener('mouseenter',function inside(){
+                btn1.style.backgroundColor="Yellow";
+            });
+            btn1.addEventListener('mouseleave',function outside(){
+                btn1.style.backgroundColor='white';
+            });
+            btn1.addEventListener("click",function nextPage(){
+                window.location.href="/admin";
+            })
+        
+        </script>
+    </body>
+</html>
